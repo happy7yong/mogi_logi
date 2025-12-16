@@ -8,6 +8,13 @@ import {
 } from "@/features/index.js";
 import { useInput } from "@/shared/index.js";
 
+/**
+ * Container component that provides state and submit behavior for creating or updating a post.
+ *
+ * Initializes title and content inputs (with validation), derives edit mode from routing state,
+ * and invokes the appropriate create or update mutation when submitted.
+ * @returns {JSX.Element} A presenter component wired with input state, submit handler, and edit-mode flag.
+ */
 export function PostCreatContainer() {
   const location = useLocation();
   const editData = location.state; //state 받기기

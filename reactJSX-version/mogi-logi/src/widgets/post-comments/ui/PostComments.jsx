@@ -8,7 +8,13 @@ import {
 } from "@/features/comment";
 import "./postComment.css";
 
-//post  = {id, commentId}
+/**
+ * Render a comment creation form and a list of comments for the given post, handling create, update (edit), and delete interactions.
+ *
+ * @param {{ postId: string } & Object} props.post - Post object; `post.postId` is used to fetch and mutate comments.
+ * @param {() => void} props.onLoad - Callback invoked after a comment is created or updated to notify the parent to reload data.
+ * @returns {JSX.Element} The comments section containing the comment form and the list of CommentCard items.
+ */
 export function PostComments({ post, onLoad }) {
   console.log(post);
   const { data: comments, isLoading: isReading } = useComments(post.postId);
