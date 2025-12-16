@@ -8,6 +8,17 @@ import "../../../../entities/comment/style/comment.css";
 import { useCommentCreat } from "@/features/comment/create";
 import { useEffect } from "react";
 
+/**
+ * Render a comment form that either creates a new comment or updates an existing one.
+ *
+ * @param {Object} props - Component props.
+ * @param {"create"|"update"} [props.mode="create"] - Mode of the form: "create" shows the create button, "update" shows the update button.
+ * @param {string|null} [props.commentId=null] - ID of the comment to update; ignored in create mode.
+ * @param {string} [props.postId=""] - ID of the post the comment belongs to.
+ * @param {string} [props.initalContent=""] - Initial textarea content (used for editing).
+ * @param {Function} props.onLoad - Callback invoked after a successful create or update.
+ * @returns {JSX.Element} The comment form element with a textarea and a create/update button.
+ */
 export function CommentCreatForm({
   mode = "create",
   commentId = null,

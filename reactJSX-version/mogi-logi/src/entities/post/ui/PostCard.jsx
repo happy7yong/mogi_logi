@@ -3,6 +3,22 @@ import { UserMeta } from "@/shared";
 import "../style/post.css";
 import { PostCountGroup } from "./PostCountGroup";
 
+/**
+ * Render an interactive post card that navigates to the full post when clicked.
+ *
+ * @param {{postId: string|number, title: string, content: string, author:object, createdAt:string}} props - Post properties.
+ * @param {string|number} props.postId - Unique identifier of the post used for navigation.
+ * @param {string} props.title - Post title displayed in the card.
+ * @param {string} props.content - Post content preview (may be visually truncated).
+ * @param {object} props.author - Author information passed to the UserMeta component.
+ * @param {string} props.createdAt - Creation date passed to the UserMeta component.
+ * @param {number} props.commentCount - Number of comments displayed in the count group.
+ * @param {number} props.likeCount - Number of likes displayed in the count group.
+ * @param {number} props.viewCount - Number of views displayed in the count group.
+ * @param {boolean} props.liked - Whether the current user has liked the post; controls liked state in the count group.
+ * @param {Function} props.onLikeToggle - Callback invoked when the like control is toggled.
+ * @returns {JSX.Element} A React element representing the post card.
+ */
 export function PostCard({
   postId,
   title,

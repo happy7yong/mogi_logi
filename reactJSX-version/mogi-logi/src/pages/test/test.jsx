@@ -66,6 +66,11 @@ const Student = ({ name, dispatch, id, isHere }) => {
     </div>
   );
 };
+/**
+ * Renders the Test component: UI for viewing the current student count, entering a name to add a new student, and displaying the list of students with controls to mark presence and delete.
+ *
+ * @returns {JSX.Element} The rendered component tree.
+ */
 export function Test() {
   const [name, setName] = useState("");
   const [studentsInfo, dispatch] = useReducer(reducer, initialState);

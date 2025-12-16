@@ -7,6 +7,11 @@ import { PostContentProps } from "@/entities/post";
 import { usePostDetail } from "@/features/post";
 import { useLikeCreat, useLikeDelete } from "@/features/like";
 
+/**
+ * Render the post detail UI for the route's post ID and provide the presenter with data and user interactions.
+ *
+ * @returns {JSX.Element} A PostDetailPresenter element configured with the post's header, content, and count props, the current `liked` state, and handlers for refreshing data and toggling like/unlike.
+ */
 export function PostDetailContainer() {
   const { id } = useParams();
   const postId = id;

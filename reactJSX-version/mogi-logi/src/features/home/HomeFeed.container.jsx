@@ -3,6 +3,15 @@ import { useHomeInfiniteQueue } from "@/features/index.js";
 import { useScrollStore } from "@/shared/index.js";
 import { HomeFeedPresenter } from "@/features/home/ui/HomeFeed.presenter.jsx";
 
+/**
+ * Render the home feed with infinite scrolling and persistent scroll-position restoration.
+ *
+ * This component disables the browser's automatic scroll restoration, coordinates paginated
+ * loading for an infinite feed, and restores/saves the user's scroll position and page index
+ * across navigation or refreshes.
+ *
+ * @returns {JSX.Element} A React element that is either a loading indicator or the home feed presenter with its loader ref. 
+ */
 export function HomeFeedContainer() {
   // //기본 브라우저의 복원 기능 끄기
   useEffect(() => {
